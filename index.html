@@ -17,15 +17,6 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--a);color:#
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:13px;padding:8px 10px}
 .entry{display:grid;grid-template-columns:1fr 90px 110px auto;gap:8px;align-items:end}
 .history{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a3651}.history:last-child{border:0}.muted{color:var(--muted);font-size:12px}.positive{color:var(--a)}.negative{color:var(--danger)}
-
-.learn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.learn-card{background:#1b2742;border:1px solid #304263;border-radius:13px;padding:13px}
-.learn-card h3{margin:0 0 7px;font-size:16px}
-.learn-card p{color:var(--muted);font-size:13px;margin:6px 0}
-.learn-card details{border-top:1px solid #304263;margin-top:9px;padding-top:9px}
-.learn-card summary{cursor:pointer;color:var(--a);font-weight:800}
-.learn-card ul{padding-left:19px;margin:8px 0;font-size:13px;line-height:1.55}
-.lesson-tag{display:inline-block;background:#243b50;color:#aaf4e7;border-radius:20px;padding:3px 8px;font-size:11px;margin:2px}
 .avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#243858;border:2px solid #58d6c5}.teamcard{background:#1b2742;border:1px solid #304263;border-radius:13px;padding:13px}.hidden{display:none}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#243b50;color:#aaf4e7;font-size:11px}
 @media(max-width:560px){.entry{grid-template-columns:1fr 1fr}.entry button{width:100%}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:20px}}
 </style>
@@ -75,89 +66,6 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--a);color:#
 <section class="panel"><h2>🏁 Registrar resultado de partida</h2>
  <div class="row"><div><label>Juego</label><select id="resultGame"></select></div><div><label>Rival / equipo contrario</label><input id="opponent" placeholder="Ej. Los Halcones"></div><div><label>Resultado</label><select id="result"><option>Victoria</option><option>Derrota</option><option>Empate</option></select></div><button id="recordResult">Guardar</button></div>
 </section>
-
-<section class="panel" id="learn">
- <h2>📚 Aprender</h2>
- <div class="sub" style="margin-bottom:12px">Reglas básicas y pequeñas lecciones para aprender a jugar. Elige un juego para desplegar su guía.</div>
- <div class="learn-grid">
-  <article class="learn-card">
-   <h3>⚽ Fútbol</h3><span class="lesson-tag">Reglas</span><span class="lesson-tag">Principiante</span>
-   <p>Objetivo: marcar más goles que el equipo contrario.</p>
-   <details><summary>📖 Ver reglas básicas</summary><ul>
-    <li>Juegan dos equipos; normalmente hay 11 jugadores por equipo en fútbol de campo.</li>
-    <li>El partido estándar dura dos tiempos de 45 minutos, más el tiempo añadido.</li>
-    <li>Los jugadores de campo no pueden tocar deliberadamente el balón con manos o brazos.</li>
-    <li>El balón sale cuando cruza completamente una línea de banda o de meta.</li>
-    <li>Hay faltas, tiros libres, penales, saques de banda, de meta y de esquina.</li>
-    <li>El fuera de juego se aplica cuando un jugador participa en la jugada desde una posición adelantada en el momento en que un compañero juega el balón, sujeto a las excepciones de la regla.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 1: pases y control</summary><ul>
-    <li>Mira alrededor antes de recibir el balón.</li><li>Orienta el primer toque hacia el espacio libre.</li><li>Da pases a la zona donde tu compañero pueda continuar la jugada.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 2: moverse sin balón</summary><ul>
-    <li>Busca espacios libres para ofrecer una opción de pase.</li><li>Después de pasar, muévete para volver a apoyar.</li><li>Al defender, colócate entre el rival y tu portería.</li>
-   </ul></details>
-  </article>
-  <article class="learn-card">
-   <h3>♟️ Ajedrez</h3><span class="lesson-tag">Reglas</span><span class="lesson-tag">Estrategia</span>
-   <p>Objetivo: dar jaque mate al rey rival.</p>
-   <details><summary>📖 Ver reglas básicas</summary><ul>
-    <li>Se juega entre dos personas: blancas y negras. Las blancas mueven primero.</li>
-    <li>El rey avanza una casilla en cualquier dirección; no puede quedar en jaque.</li>
-    <li>La dama se mueve en líneas rectas y diagonales; la torre, en líneas rectas.</li>
-    <li>El alfil se mueve en diagonales; el caballo hace una “L” y puede saltar piezas.</li>
-    <li>El peón avanza hacia delante y captura en diagonal. En su primer movimiento puede avanzar dos casillas si están libres.</li>
-    <li>Jaque es una amenaza al rey; jaque mate termina la partida. También existen tablas.</li>
-    <li>Hay reglas especiales: enroque, captura al paso y promoción del peón.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 1: controla el centro</summary><ul>
-    <li>Intenta ocupar o controlar las casillas centrales.</li><li>Desarrolla caballos y alfiles pronto.</li><li>Enroca para poner el rey a salvo y conectar las torres.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 2: antes de mover</summary><ul>
-    <li>Comprueba si tu rey está en peligro.</li><li>Observa qué amenaza tu rival.</li><li>Busca piezas sin defensa y revisa si tu movimiento deja alguna expuesta.</li>
-   </ul></details>
-  </article>
-  <article class="learn-card">
-   <h3>🏐 Voleibol</h3><span class="lesson-tag">Reglas</span><span class="lesson-tag">Principiante</span>
-   <p>Objetivo: enviar el balón al campo rival y evitar que toque el suelo en el propio.</p>
-   <details><summary>📖 Ver reglas básicas</summary><ul>
-    <li>Juegan dos equipos de seis personas en cancha.</li>
-    <li>Cada equipo puede dar hasta tres toques para devolver el balón; el bloqueo no cuenta como uno de esos tres contactos según las reglas oficiales.</li>
-    <li>Una persona no puede golpear el balón dos veces seguidas, salvo las excepciones reglamentarias.</li>
-    <li>Un set normalmente se gana al llegar a 25 puntos con dos de ventaja; el quinto set, si hace falta, se juega a 15 con dos de ventaja.</li>
-    <li>Se consigue punto en cada jugada. El equipo que gana el rally y recibe el saque rota en sentido horario.</li>
-    <li>El balón puede tocar la red al cruzar si pasa correctamente al campo contrario.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 1: recepción</summary><ul>
-    <li>Coloca los pies separados y flexiona ligeramente las rodillas.</li><li>Une los antebrazos y dirige la plataforma hacia el objetivo.</li><li>Usa las piernas para acompañar el balón, sin balancear demasiado los brazos.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 2: tres toques</summary><ul>
-    <li>Primer toque: recepción.</li><li>Segundo toque: colocación para preparar el ataque.</li><li>Tercer toque: envío al otro lado buscando un espacio libre.</li>
-   </ul></details>
-  </article>
-  <article class="learn-card">
-   <h3>🃏 UNO</h3><span class="lesson-tag">Reglas</span><span class="lesson-tag">Cartas</span>
-   <p>Objetivo: ser la primera persona en quedarse sin cartas.</p>
-   <details><summary>📖 Ver reglas básicas</summary><ul>
-    <li>Se reparten siete cartas a cada persona; el resto forma el mazo para robar.</li>
-    <li>En tu turno, juega una carta que coincida por color, número o símbolo con la carta superior, o usa un comodín.</li>
-    <li>Si no puedes jugar, roba una carta; si se puede jugar y decides hacerlo, puedes bajarla según las reglas de la edición.</li>
-    <li>Salta turno: la siguiente persona pierde su turno. Reversa: cambia el sentido. +2: la siguiente roba dos y pierde el turno.</li>
-    <li>Comodín: eliges el color. Comodín +4: eliges color y la siguiente roba cuatro; solo se juega cuando no tienes una carta del color actual, según la regla oficial.</li>
-    <li>Cuando te queda una carta, debes decir “UNO”. Si te descubren antes de que empiece el turno siguiente, robas dos cartas.</li>
-    <li>Gana la ronda quien se queda sin cartas primero. Algunas reglas de puntuación o variantes pueden cambiar según la edición.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 1: usa tus cartas con plan</summary><ul>
-    <li>Fíjate en los colores que más tienes.</li><li>Guarda comodines para momentos en que realmente te ayuden.</li><li>Observa cuántas cartas tienen las demás personas.</li>
-   </ul></details>
-   <details><summary>🎓 Lección 2: cartas de acción</summary><ul>
-    <li>Usa “salta” y “reversa” para cambiar el ritmo.</li><li>Recuerda anunciar UNO cuando te quede una carta.</li><li>Antes de empezar, acuerden si usarán reglas caseras.</li>
-   </ul></details>
-  </article>
- </div>
- <div class="muted" style="margin-top:12px">Nota: estas son guías introductorias. En torneos pueden aplicarse reglamentos oficiales y versiones específicas.</div>
-</section>
-
 <section class="panel"><div class="top"><h2>📜 Historial</h2><button class="secondary" id="clearHistory">Borrar historial</button></div><div id="history"></div></section>
 </main>
 <script>
