@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>GAME HUB</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d33;--panel2:#1d2945;--text:#f4f7ff;--muted:#9eaccb;--a:#58d6c5;--b:#7c8cff;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#1b2c52 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,Segoe UI,sans-serif}
+main{max-width:900px;margin:auto;padding:18px 15px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:28px;font-weight:900;letter-spacing:1px}.brand span{color:var(--a)}.sub,.muted{color:var(--muted)}.sub{margin-top:3px}
+.panel{background:linear-gradient(145deg,var(--panel),#11182b);border:1px solid #293657;border-radius:18px;padding:16px;margin:15px 0;box-shadow:0 10px 30px #0002}
+h2{font-size:18px;margin:0 0 12px}h3{margin:0 0 8px}label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+input,select{width:100%;background:#0d1528;border:1px solid #344363;border-radius:10px;padding:11px;color:var(--text);font:inherit;min-width:0}
+button{border:0;border-radius:11px;padding:11px 14px;background:var(--a);color:#071522;font-weight:800;font:inherit;cursor:pointer}button.secondary{background:#293858;color:var(--text)}button.danger{background:#4b2635;color:#ffdce2}button:active{transform:scale(.98)}
+.row{display:flex;gap:9px;align-items:end}.row>*{flex:1}.row button{flex:0 0 auto}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:13px;border-radius:13px}.stat strong{font-size:24px;display:block}.stat small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.game{background:#1b2742;border:1px solid #304263;border-radius:13px;padding:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{font-size:13px;padding:8px 10px}
+.entry{display:grid;grid-template-columns:1fr 90px 110px auto;gap:8px;align-items:end}
+.history{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #2a3651}.history:last-child{border:0}.muted{font-size:12px}.positive{color:var(--a)}.negative{color:var(--danger)}
+.hidden{display:none!important}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#243b50;color:#aaf4e7;font-size:11px}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.nav button{background:#1c2944;border:1px solid #344363;color:var(--text);padding:14px 8px;min-height:82px}.nav button.active{background:#24506a;border-color:var(--a)}.nav .ico{font-size:23px;display:block;margin-bottom:5px}.page{display:none}.page.active{display:block}.profile{display:flex;align-items:center;gap:12px}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#263653;border:2px solid var(--a)}.auth{max-width:460px;margin:8vh auto}.auth button{width:100%;margin-top:10px}.auth .switch{background:transparent;color:var(--a)}.empty{color:var(--muted);padding:12px 0}
+@media(max-width:560px){.entry{grid-template-columns:1fr 1fr}.entry button{width:100%}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:20px}.nav{grid-template-columns:repeat(2,1fr)}.row{align-items:stretch}.row button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main id="authScreen" class="auth">
+ <header class="top"><div><div class="brand">🎮 GAME <span>HUB</span></div><div class="sub">Tus partidas, tus puntos, tu equipo.</div></div></header>
+ <section class="panel">
+  <h2 id="authTitle">Iniciar sesión</h2>
+  <label>Nombre de usuario</label><input id="authName" autocomplete="username" placeholder="Tu nombre">
+  <label>Contraseña</label><input id="authPass" type="password" autocomplete="current-password" placeholder="Tu contraseña">
+  <div id="confirmWrap" class="hidden"><label>Repite la contraseña</label><input id="authConfirm" type="password" autocomplete="new-password" placeholder="Repite tu contraseña"></div>
+  <button id="authGo">Iniciar sesión</button>
+  <button id="authSwitch" class="switch">¿No tienes cuenta? Crear cuenta</button>
+  <p class="muted">Tus datos se guardan en este navegador. Para compartir cuentas entre teléfonos se necesita una base de datos en línea.</p>
+  <p id="authMsg" class="muted"></p>
+ </section>
+</main>
+<main id="app" class="hidden">
+<header class="top">
+ <div><div class="brand">🎮 GAME <span>HUB</span></div><div class="sub">Tu centro de juegos y estadísticas.</div></div>
+ <div class="profile"><img id="topPhoto" class="avatar" alt="Foto de perfil"><div><b id="topName"></b><div class="muted">Cuenta activa</div></div></div>
+</header>
+<nav class="nav">
+ <button data-page="home" class="active"><span class="ico">🏠</span>Inicio</button>
+ <button data-page="games"><span class="ico">🎮</span>Juegos</button>
+ <button data-page="ranking"><span class="ico">🏆</span>Clasificación</button>
+ <button data-page="teams"><span class="ico">👥</span>Equipos</button>
+ <button data-page="learn"><span class="ico">📚</span>Aprender</button>
+ <button data-page="settings"><span class="ico">⚙️</span>Configuraciones</button>
+</nav>
+
+<section id="page-home" class="page active">
+ <section class="panel"><h2>¡Bienvenido a GAME HUB!</h2><p class="muted">Elige una sección desde el menú para comenzar.</p>
+  <div class="stats"><div class="stat"><strong id="homePoints">0</strong><small>Puntos</small></div><div class="stat"><strong id="homeGames">0</strong><small>Partidas</small></div><div class="stat"><strong id="homeWins">0</strong><small>Victorias</small></div></div>
+ </section>
+</section>
+
+<section id="page-games" class="page">
+ <section class="panel"><h2>🕹️ Mis juegos</h2><div class="row"><div><label>Nombre del juego</label><input id="gameName" placeholder="Ej. Fútbol, ajedrez..."></div><button id="addGame">＋ Agregar juego</button></div><div class="grid" id="games" style="margin-top:13px"></div></section>
+ <section class="panel"><h2>⭐ Registrar puntos por acción</h2><div class="entry"><div><label>Juego</label><select id="actionGame"></select></div><div><label>Cantidad</label><input id="actionQty" type="number" min="1" value="1"></div><div><label>Acción</label><select id="actionType"></select></div><button id="recordAction">Sumar</button></div><div class="muted" id="actionHint" style="margin-top:8px">Configura acciones y puntos en cada juego.</div></section>
+ <section class="panel"><h2>🛠️ Configurar acciones</h2><div class="muted">Ejemplo: en Fútbol, “Gol” vale 10 puntos. Dos goles suman 20 puntos.</div><div class="row" style="margin-top:8px"><div><label>Juego</label><select id="configGame"></select></div></div><div class="row"><div><label>Nombre de acción</label><input id="actionName" placeholder="Ej. Gol"></div><div><label>Puntos por acción</label><input id="actionPoints" type="number" value="10"></div><button id="addAction">＋ Añadir</button></div><div id="configuredActions" style="margin-top:10px"></div></section>
+ <section class="panel"><h2>🏁 Registrar resultado de partida</h2><div class="row"><div><label>Juego</label><select id="resultGame"></select></div><div><label>Resultado</label><select id="result"><option>Victoria</option><option>Derrota</option><option>Empate</option></select></div><button id="recordResult">Guardar</button></div></section>
+</section>
+
+<section id="page-ranking" class="page">
+ <section class="panel"><h2>🏆 Estadísticas</h2><div class="stats"><div class="stat"><strong id="totalPoints">0</strong><small>Puntos</small></div><div class="stat"><strong id="totalGames">0</strong><small>Partidas</small></div><div class="stat"><strong id="wins">0</strong><small>Victorias</small></div></div><div class="stats" style="margin-top:9px"><div class="stat"><strong id="losses">0</strong><small>Derrotas</small></div><div class="stat"><strong id="draws">0</strong><small>Empates</small></div><div class="stat"><strong id="winRate">0%</strong><small>Victorias</small></div></div></section>
+ <section class="panel"><div class="top"><h2>📜 Historial</h2><button class="secondary" id="clearHistory">Borrar historial</button></div><div id="history"></div></section>
+</section>
+
+<section id="page-teams" class="page">
+ <section class="panel"><h2>👥 Equipos</h2><div class="row"><div><label>Nombre del equipo</label><input id="teamName" placeholder="Ej. Los campeones"></div><button id="addTeam">＋ Crear equipo</button></div><div id="teamsList" class="grid" style="margin-top:13px"></div></section>
+</section>
+
+<section id="page-learn" class="page">
+ <section class="panel"><h2>📚 Aprende a jugar</h2><p class="muted">Reglas básicas de juegos populares.</p>
+  <details open><summary>⚽ Fútbol</summary><p>Dos equipos intentan marcar goles en la portería rival. Gana quien anote más goles.</p><ul><li>Juegan normalmente 11 contra 11.</li><li>No se puede tocar el balón con las manos o brazos, excepto el portero dentro de su área.</li><li>Hay faltas, tiros libres, penales, saques de banda y córneres.</li><li>El fuera de juego limita recibir ventaja estando adelantado.</li></ul></details>
+  <details><summary>♟️ Ajedrez</summary><ul><li>El objetivo es dar jaque mate al rey rival.</li><li>El rey avanza una casilla; la dama se mueve en líneas rectas y diagonales.</li><li>Las torres se mueven recto; los alfiles en diagonal; los caballos en forma de L.</li><li>Los peones avanzan hacia delante y capturan en diagonal.</li><li>Hay movimientos especiales: enroque, captura al paso y promoción.</li></ul></details>
+  <details><summary>🏐 Voleibol</summary><ul><li>Dos equipos separados por una red intentan enviar el balón al campo contrario.</li><li>Cada equipo puede dar hasta tres toques antes de devolverlo.</li><li>Un jugador no puede dar dos toques seguidos, salvo excepciones del bloqueo.</li><li>Los sets suelen jugarse a 25 puntos, con diferencia de dos; el quinto, si existe, suele ser a 15.</li></ul></details>
+  <details><summary>🎲 Uno</summary><ul><li>El objetivo es quedarse sin cartas.</li><li>Juega una carta que coincida en color, número o símbolo con la carta superior.</li><li>Las cartas especiales cambian el turno, hacen robar o permiten elegir color.</li><li>Cuando te quede una carta, debes decir “¡UNO!”.</li></ul></details>
+ </section>
+</section>
+
+<section id="page-settings" class="page">
+ <section class="panel"><h2>⚙️ Configuraciones de cuenta</h2><div class="profile"><img id="settingsPhoto" class="avatar" alt="Foto de perfil"><div><b id="settingsName"></b><div class="muted">Tu perfil de GAME HUB</div></div></div>
+  <label>Cambiar nombre de usuario</label><input id="rename" placeholder="Nuevo nombre"><button id="renameBtn" class="secondary" style="margin-top:8px">Guardar nombre</button>
+  <label>Foto de perfil</label><input id="photoInput" type="file" accept="image/*"><button id="removePhoto" class="secondary" style="margin-top:8px">Quitar foto</button>
+  <label>Cambiar contraseña</label><input id="newPass" type="password" autocomplete="new-password" placeholder="Nueva contraseña"><button id="changePass" class="secondary" style="margin-top:8px">Actualizar contraseña</button>
+ </section>
+ <section class="panel"><h2>🔐 Sesión</h2><p class="muted">Cerrar sesión mantiene tus datos guardados en este navegador.</p><button id="logout" class="danger">Cerrar sesión</button></section>
+ <section class="panel"><h2>💾 Datos</h2><p class="muted">Puedes exportar una copia de tus datos. Guárdala en un lugar seguro.</p><button id="exportData" class="secondary">Exportar mis datos</button></section>
+</section>
+</main>
+<script>
+const KEY='gamehub_accounts_v2', SESSION='gamehub_session_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null');
+if(!db) db={active:'',accounts:{}};
+for(const [n,a] of Object.entries(db.accounts||{})){a.games??=[];a.history??=[];a.photo??='';a.passwordHash??=null;a.teams??=[];}
+let mode='login';
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const acct=()=>db.accounts[db.active];
+const fallbackAvatar='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="40" fill="#263653"/><text x="40" y="53" text-anchor="middle" font-size="38">👤</text></svg>');
+async function hash(p){const data=new TextEncoder().encode(p);const buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function authMode(next){mode=next;$('authTitle').textContent=mode==='login'?'Iniciar sesión':'Crear cuenta';$('authGo').textContent=mode==='login'?'Iniciar sesión':'Crear cuenta';$('confirmWrap').classList.toggle('hidden',mode==='login');$('authSwitch').textContent=mode==='login'?'¿No tienes cuenta? Crear cuenta':'Ya tengo cuenta · Iniciar sesión';$('authMsg').textContent=''}
+$('authSwitch').onclick=()=>authMode(mode==='login'?'register':'login');
+$('authGo').onclick=async()=>{
+ const n=$('authName').value.trim(),p=$('authPass').value;
+ if(!n||!p)return $('authMsg').textContent='Escribe tu usuario y contraseña.';
+ if(!crypto?.subtle)return $('authMsg').textContent='Abre GAME HUB desde GitHub Pages (HTTPS) para activar las contraseñas.';
+ if(mode==='register'){
+  if(p.length<6)return $('authMsg').textContent='Usa al menos 6 caracteres en tu contraseña.';
+  if(p!==$('authConfirm').value)return $('authMsg').textContent='Las contraseñas no coinciden.';
+  if(db.accounts[n])return $('authMsg').textContent='Ese usuario ya existe.';
+  db.accounts[n]={passwordHash:await hash(p),photo:'',games:[],history:[],teams:[]};
+ }else{
+  const a=db.accounts[n];
+  if(!a)return $('authMsg').textContent='No existe esa cuenta. Puedes crearla.';
+  if(!a.passwordHash)return $('authMsg').textContent='Esta cuenta antigua no tiene contraseña. Crea una cuenta nueva para usar el inicio de sesión.';
+  if(a.passwordHash!==await hash(p))return $('authMsg').textContent='Contraseña incorrecta.';
+ }
+ db.active=n;save();$('authScreen').classList.add('hidden');$('app').classList.remove('hidden');render();
+};
+function showPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function options(id,arr){let el=$(id),old=el.value;el.innerHTML=arr.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(arr.includes(old))el.value=old}
+function render(){
+ const a=acct();if(!a)return;
+ $('topName').textContent=db.active;$('settingsName').textContent=db.active;
+ $('topPhoto').src=$('settingsPhoto').src=a.photo||fallbackAvatar;
+ const games=a.games;options('actionGame',games.map(g=>g.name));options('configGame',games.map(g=>g.name));options('resultGame',games.map(g=>g.name));
+ const g=games.find(x=>x.name===$('actionGame').value);options('actionType',(g?.actions||[]).map(x=>x.name));
+ $('actionHint').textContent=g?.actions?.length?'Cada acción suma cantidad × puntos configurados.':'Agrega acciones en “Configurar acciones” para este juego.';
+ const points=a.history.filter(x=>x.kind==='action').reduce((s,x)=>s+x.points,0),res=a.history.filter(x=>x.kind==='result');
+ const wins=res.filter(x=>x.result==='Victoria').length,losses=res.filter(x=>x.result==='Derrota').length,draws=res.filter(x=>x.result==='Empate').length;
+ $('totalPoints').textContent=$('homePoints').textContent=points;$('totalGames').textContent=$('homeGames').textContent=res.length;$('wins').textContent=$('homeWins').textContent=wins;$('losses').textContent=losses;$('draws').textContent=draws;$('winRate').textContent=(res.length?Math.round(wins/res.length*100):0)+'%';
+ $('games').innerHTML=games.length?games.map(g=>`<div class="game"><b>${esc(g.name)}</b><div class="muted">${g.actions.length} acciones configuradas</div><div class="actions"><button class="secondary" onclick="pickConfig('${esc(g.name)}')">Configurar</button><button class="danger" onclick="removeGame('${esc(g.name)}')">Eliminar</button></div></div>`).join(''):'<div class="empty">Todavía no agregas juegos. ¡Crea el primero!</div>';
+ const cg=games.find(x=>x.name===$('configGame').value);
+ $('configuredActions').innerHTML=cg?.actions.length?cg.actions.map(x=>`<div class="history"><span>${esc(x.name)} <span class="muted">· ${x.points} puntos</span></span><button class="danger" onclick="removeAction('${esc(cg.name)}','${esc(x.name)}')">Quitar</button></div>`).join(''):'<div class="muted">No hay acciones configuradas para este juego.</div>';
+ $('history').innerHTML=a.history.length?[...a.history].reverse().map(x=>`<div class="history"><div><b>${esc(x.game)}</b><div class="muted">${esc(x.label)} · ${esc(x.date)}</div></div><b class="${x.points>=0?'positive':'negative'}">${x.points>0?'+':''}${x.points} pts</b></div>`).join(''):'<div class="empty">Aún no hay registros en esta cuenta.</div>';
+ $('teamsList').innerHTML=a.teams.length?a.teams.map((t,i)=>`<div class="game"><b>👥 ${esc(t)}</b><div class="actions"><button class="danger" onclick="removeTeam(${i})">Eliminar</button></div></div>`).join(''):'<div class="empty">Todavía no has creado equipos.</div>';
+}
+window.pickConfig=n=>{$('configGame').value=n;render()};
+window.removeGame=n=>{if(confirm('¿Eliminar el juego y sus registros?')){let a=acct();a.games=a.games.filter(g=>g.name!==n);a.history=a.history.filter(h=>h.game!==n);save();render()}};
+window.removeAction=(g,n)=>{let game=acct().games.find(x=>x.name===g);game.actions=game.actions.filter(x=>x.name!==n);save();render()};
+window.removeTeam=i=>{acct().teams.splice(i,1);save();render()};
+$('addGame').onclick=()=>{let n=$('gameName').value.trim();if(!n)return alert('Escribe el nombre del juego.');if(acct().games.some(g=>g.name.toLowerCase()===n.toLowerCase()))return alert('Ese juego ya existe.');acct().games.push({name:n,actions:[]});$('gameName').value='';save();render()};
+$('addAction').onclick=()=>{let g=acct().games.find(x=>x.name===$('configGame').value),n=$('actionName').value.trim(),p=Number($('actionPoints').value);if(!g)return alert('Primero agrega y selecciona un juego.');if(!n)return alert('Escribe el nombre de la acción.');if(g.actions.some(x=>x.name.toLowerCase()===n.toLowerCase()))return alert('Esa acción ya existe.');g.actions.push({name:n,points:p});$('actionName').value='';save();render()};
+$('recordAction').onclick=()=>{let g=acct().games.find(x=>x.name===$('actionGame').value),act=g?.actions.find(x=>x.name===$('actionType').value),q=Number($('actionQty').value);if(!act)return alert('Configura una acción para ese juego.');if(!Number.isInteger(q)||q<1)return alert('La cantidad debe ser al menos 1.');acct().history.push({kind:'action',game:g.name,label:`${q} × ${act.name}`,points:q*act.points,date:new Date().toLocaleString('es-MX')});save();render()};
+$('recordResult').onclick=()=>{let g=$('resultGame').value,r=$('result').value;if(!g)return alert('Agrega un juego primero.');acct().history.push({kind:'result',game:g,result:r,label:r,points:0,date:new Date().toLocaleString('es-MX')});save();render()};
+$('clearHistory').onclick=()=>{if(confirm('¿Borrar todo el historial de esta cuenta?')){acct().history=[];save();render()}};
+$('actionGame').onchange=render;$('configGame').onchange=render;
+$('addTeam').onclick=()=>{let n=$('teamName').value.trim();if(!n)return alert('Escribe un nombre.');if(acct().teams.includes(n))return alert('Ese equipo ya existe.');acct().teams.push(n);$('teamName').value='';save();render()};
+$('renameBtn').onclick=()=>{let n=$('rename').value.trim();if(!n)return alert('Escribe el nuevo nombre.');if(n!==db.active&&db.accounts[n])return alert('Ese nombre ya está ocupado.');db.accounts[n]=acct();delete db.accounts[db.active];db.active=n;$('rename').value='';save();render()};
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1500000)return alert('La imagen debe pesar menos de 1.5 MB.');const reader=new FileReader();reader.onload=()=>{acct().photo=reader.result;save();render()};reader.readAsDataURL(f)};
+$('removePhoto').onclick=()=>{acct().photo='';save();render()};
+$('changePass').onclick=async()=>{let p=$('newPass').value;if(p.length<6)return alert('La contraseña debe tener al menos 6 caracteres.');acct().passwordHash=await hash(p);$('newPass').value='';save();alert('Contraseña actualizada.')};
+$('logout').onclick=()=>{db.active='';save();$('app').classList.add('hidden');$('authScreen').classList.remove('hidden');$('authPass').value='';authMode('login')};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({account:db.active,data:acct()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='game-hub-'+db.active.replace(/[^a-z0-9_-]/gi,'_')+'.json';a.click();URL.revokeObjectURL(url)};
+if(db.accounts && Object.keys(db.accounts).length===0) authMode('register');
+</script>
+</body></html>
