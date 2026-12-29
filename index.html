@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Tu centro personal de juegos, puntos y estadísticas.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>GAME HUB</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#f4f7ff;--muted:#aab5cc;--accent:#7c9cff;--green:#36d399;--red:#fb7185;--yellow:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2b50 0,#0b1020 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+header{padding:22px 16px 12px;max-width:900px;margin:auto}h1{margin:0;font-size:29px;letter-spacing:1px}header p{margin:5px 0;color:var(--muted)}
+main{max-width:900px;margin:auto;padding:10px 14px 50px}.tabs{display:flex;gap:8px;overflow:auto;margin:8px 0 16px}.tab,button{border:0;border-radius:12px;padding:11px 14px;background:var(--panel2);color:var(--text);font-weight:650;cursor:pointer}.tab.active,button.primary{background:var(--accent);color:#071126}
+.panel{background:rgba(21,29,49,.96);border:1px solid #293653;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0003}.hidden{display:none!important}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.stat{background:var(--panel2);padding:13px;border-radius:14px}.stat b{display:block;font-size:24px;margin-top:4px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}input,select{width:100%;padding:12px;border:1px solid #394967;border-radius:11px;background:#0d1528;color:var(--text);margin:5px 0 12px;font:inherit}label{display:block;color:var(--muted);font-size:13px}button{margin:4px 3px 4px 0}button.danger{background:#512438;color:#ffdce3}.item{padding:12px 0;border-bottom:1px solid #2a3650}.item:last-child{border:0}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#263858;color:#cbd8ff;font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}h2{font-size:19px;margin:2px 0 12px}h3{font-size:16px;margin:0 0 8px}.empty{color:var(--muted);padding:14px 0}.small{font-size:12px}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center}.profile-chip{background:#293858;padding:6px 10px;border-radius:20px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="topline"><div><h1>🎮 GAME HUB</h1><p>Tu centro personal de juegos</p></div><span class="profile-chip" id="activeProfile">Sin perfil</span></div></header>
+<main>
+<section class="panel" id="profilePanel">
+<h2>👤 Perfil</h2><label for="profileSelect">Perfil activo</label><div class="row"><select id="profileSelect"></select><button class="primary" id="newProfileBtn">+ Crear perfil</button></div>
+<div id="newProfileArea" class="hidden"><label for="newProfileName">Nombre del perfil</label><div class="row"><input id="newProfileName" maxlength="24" placeholder="Ej. Zaul"><button class="primary" id="saveProfileBtn">Guardar</button></div></div>
+<p class="small muted">Los perfiles y sus estadísticas se guardan en este dispositivo y navegador.</p>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Inicio</button><button class="tab" data-tab="games">Juegos</button><button class="tab" data-tab="actions">Acciones y puntos</button><button class="tab" data-tab="history">Historial</button>
+</nav>
+<section id="home" class="page">
+<div class="panel"><h2>📊 Tus estadísticas</h2><div class="grid">
+<div class="stat">Puntos totales<b id="totalPoints">0</b></div><div class="stat">Partidas<b id="totalMatches">0</b></div><div class="stat">Victorias<b id="totalWins">0</b></div><div class="stat">Derrotas<b id="totalLosses">0</b></div><div class="stat">Empates<b id="totalDraws">0</b></div>
+</div></div>
+<div class="panel"><h2>🕹️ Juegos</h2><div id="homeGames" class="empty">Todavía no agregas juegos.</div></div>
+</section>
+<section id="games" class="page hidden">
+<div class="panel"><h2>➕ Agregar un juego</h2><label>Nombre del juego</label><div class="row"><input id="gameName" maxlength="32" placeholder="Ej. Fútbol, ajedrez, correr"><button class="primary" id="addGameBtn">Agregar</button></div></div>
+<div class="panel"><h2>📚 Mis juegos</h2><div id="gamesList" class="empty">Todavía no agregas juegos.</div></div>
+</section>
+<section id="actions" class="page hidden">
+<div class="panel"><h2>⭐ Crear acción con puntos</h2><label>Juego</label><select id="actionGame"></select><label>Nombre de la acción</label><input id="actionName" maxlength="32" placeholder="Ej. Gol"><label>Puntos por cada vez</label><input id="actionPoints" type="number" min="-9999" max="9999" value="10"><button class="primary" id="addActionBtn">Crear acción</button></div>
+<div class="panel"><h2>➕ Registrar una acción</h2><label>Acción</label><select id="recordAction"></select><label>Cantidad</label><input id="actionQty" type="number" min="1" max="999" value="1"><button class="primary" id="recordActionBtn">Sumar puntos</button><div id="actionFeedback" class="small muted"></div></div>
+<div class="panel"><h2>🏁 Registrar resultado de partida</h2><label>Juego</label><select id="resultGame"></select><label>Resultado</label><select id="resultValue"><option value="win">Victoria</option><option value="loss">Derrota</option><option value="draw">Empate</option></select><label>Nota (opcional)</label><input id="resultNote" maxlength="80" placeholder="Ej. 2-1 contra amigos"><button class="primary" id="saveResultBtn">Guardar resultado</button></div>
+<div class="panel"><h2>Mis acciones</h2><div id="actionsList" class="empty">Todavía no creas acciones.</div></div>
+</section>
+<section id="history" class="page hidden">
+<div class="panel"><div class="topline"><h2>📜 Historial</h2><button class="danger" id="clearHistoryBtn">Borrar historial</button></div><div id="historyList" class="empty">Todavía no hay registros.</div></div>
+</section>
+</main>
+<script>
+const KEY='gamehub_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||{profiles:[],active:null};
+const $=id=>document.getElementById(id);
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const profile=()=>db.profiles.find(p=>p.id===db.active);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function ensure(){if(!db.profiles.length){const p={id:uid(),name:'Mi perfil',games:[],actions:[],history:[]};db.profiles.push(p);db.active=p.id;save();}}
+function stats(p){let s={points:0,matches:0,wins:0,losses:0,draws:0};p.history.forEach(h=>{if(h.type==='action')s.points+=h.points;if(h.type==='result'){s.matches++;s[h.result==='win'?'wins':h.result==='loss'?'losses':'draws']++;}});return s;}
+function render(){
+ ensure();const p=profile();$('activeProfile').textContent=p.name;
+ $('profileSelect').innerHTML=db.profiles.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('');
+ const s=stats(p);$('totalPoints').textContent=s.points;$('totalMatches').textContent=s.matches;$('totalWins').textContent=s.wins;$('totalLosses').textContent=s.losses;$('totalDraws').textContent=s.draws;
+ const gameOpts=p.games.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');
+ ['actionGame','resultGame'].forEach(id=>$(id).innerHTML=gameOpts||'<option value="">Agrega un juego primero</option>');
+ $('homeGames').innerHTML=p.games.length?p.games.map(g=>{const r=p.history.filter(h=>h.type==='result'&&h.gameId===g.id);return `<div class="item"><b>${esc(g.name)}</b><div class="small muted">${r.filter(x=>x.result==='win').length} victorias · ${r.filter(x=>x.result==='loss').length} derrotas · ${r.filter(x=>x.result==='draw').length} empates</div></div>`}).join(''):'Todavía no agregas juegos.';
+ $('gamesList').innerHTML=p.games.length?p.games.map(g=>`<div class="item row"><div><b>${esc(g.name)}</b></div><button class="danger" data-delgame="${g.id}">Eliminar</button></div>`).join(''):'Todavía no agregas juegos.';
+ $('actionGame').value=p.games[0]?.id||'';$('resultGame').value=p.games[0]?.id||'';
+ $('recordAction').innerHTML=p.actions.map(a=>`<option value="${a.id}">${esc(a.name)} (${esc(p.games.find(g=>g.id===a.gameId)?.name||'Juego')} · ${a.points} pts)</option>`).join('')||'<option value="">Crea una acción primero</option>';
+ $('actionsList').innerHTML=p.actions.length?p.actions.map(a=>`<div class="item row"><div><b>${esc(a.name)}</b><div class="small muted">${esc(p.games.find(g=>g.id===a.gameId)?.name||'Juego')} · ${a.points} puntos por unidad</div></div><button class="danger" data-delaction="${a.id}">Eliminar</button></div>`).join(''):'Todavía no creas acciones.';
+ $('historyList').innerHTML=p.history.length?[...p.history].reverse().map(h=>`<div class="item"><b>${h.type==='action'?'⭐ '+esc(h.name):'🏁 '+({win:'Victoria',loss:'Derrota',draw:'Empate'}[h.result])}</b><div class="small muted">${esc(h.gameName)} · ${new Date(h.date).toLocaleString()}</div>${h.type==='action'?`<span class="${h.points>=0?'positive':'negative'}">${h.points>=0?'+':''}${h.points} puntos (${h.qty} × ${h.unitPoints})</span>`:`<span class="pill">${esc(h.note||'Partida registrada')}</span>`}</div>`).join(''):'Todavía no hay registros.';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('newProfileBtn').onclick=()=>$('newProfileArea').classList.toggle('hidden');
+$('saveProfileBtn').onclick=()=>{const n=$('newProfileName').value.trim();if(!n)return alert('Escribe un nombre.');const p={id:uid(),name:n,games:[],actions:[],history:[]};db.profiles.push(p);db.active=p.id;$('newProfileName').value='';$('newProfileArea').classList.add('hidden');save();render();};
+$('profileSelect').onchange=e=>{db.active=e.target.value;save();render();};
+$('addGameBtn').onclick=()=>{const n=$('gameName').value.trim();if(!n)return alert('Escribe el nombre del juego.');profile().games.push({id:uid(),name:n});$('gameName').value='';save();render();};
+$('addActionBtn').onclick=()=>{const p=profile(),g=p.games.find(x=>x.id===$('actionGame').value),n=$('actionName').value.trim(),v=Number($('actionPoints').value);if(!g||!n||!Number.isFinite(v))return alert('Completa los datos de la acción.');p.actions.push({id:uid(),gameId:g.id,name:n,points:v});$('actionName').value='';save();render();};
+$('recordActionBtn').onclick=()=>{const p=profile(),a=p.actions.find(x=>x.id===$('recordAction').value),q=Math.max(1,Math.min(999,Number($('actionQty').value)||1));if(!a)return alert('Crea una acción primero.');const g=p.games.find(x=>x.id===a.gameId);p.history.push({id:uid(),type:'action',gameId:a.gameId,gameName:g?.name||'Juego',name:a.name,qty:q,unitPoints:a.points,points:q*a.points,date:Date.now()});save();render();$('actionFeedback').textContent=`¡Listo! ${q} × ${a.points} = ${q*a.points} puntos.`;};
+$('saveResultBtn').onclick=()=>{const p=profile(),g=p.games.find(x=>x.id===$('resultGame').value);if(!g)return alert('Agrega un juego primero.');p.history.push({id:uid(),type:'result',gameId:g.id,gameName:g.name,result:$('resultValue').value,note:$('resultNote').value.trim(),date:Date.now()});$('resultNote').value='';save();render();};
+$('clearHistoryBtn').onclick=()=>{if(confirm('¿Borrar todo el historial de este perfil?')){profile().history=[];save();render();}};
+$('gamesList').onclick=e=>{const id=e.target.dataset.delgame;if(id&&confirm('¿Eliminar este juego y sus acciones?')){const p=profile();p.games=p.games.filter(g=>g.id!==id);p.actions=p.actions.filter(a=>a.gameId!==id);p.history=p.history.filter(h=>h.gameId!==id);save();render();}};
+$('actionsList').onclick=e=>{const id=e.target.dataset.delaction;if(id){profile().actions=profile().actions.filter(a=>a.id!==id);save();render();}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));});
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
